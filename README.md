@@ -44,4 +44,6 @@ Codes de réponse : `201` créé, `200` ok, `422` saisie invalide, `409` action 
 (saut d'étape, demande déjà terminée), `404` demande inconnue.
 
 
+## Ce qui fonctionne
 
+Tout le sujet : dépôt, consultation avec filtre, traitement selon le cycle de vie. Bonus : pagination, nombre par statut, tests automatisés, page web.
