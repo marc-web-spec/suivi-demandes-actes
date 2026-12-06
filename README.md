@@ -9,14 +9,14 @@ Il faut PHP 8.4.1 ou plus, et Composer.
 
 ```bash
 composer install
-cp .env.example .env
+php -r "file_exists('.env') || copy('.env.example', '.env');"
 php artisan key:generate
-touch database/database.sqlite
+php -r "touch('database/database.sqlite');"
 php artisan migrate
 php artisan serve
 ```
 
-Sous Windows, remplacez `cp` par `copy` et `touch database/database.sqlite` par `New-Item database/database.sqlite`.
+Ces commandes fonctionnent sous Windows (cmd ou PowerShell), macOS et Linux.
 Si `php artisan serve` ne démarre pas : `php -S 127.0.0.1:8000 -t public public/index.php`.
 
 Ouvrez ensuite `http://127.0.0.1:8000`. Tests : `php artisan test`.
@@ -43,12 +43,5 @@ Règles : NPI de 10 chiffres, `type_acte` parmi `acte_de_naissance`, `casier_jud
 Codes de réponse : `201` créé, `200` ok, `422` saisie invalide, `409` action interdite
 (saut d'étape, demande déjà terminée), `404` demande inconnue.
 
-## Ce qui fonctionne
 
-Tout le sujet : dépôt, consultation avec filtre, traitement selon le cycle de vie.
-Bonus : pagination, nombre par statut, tests automatisés, page web.
 
-## Ce qui manque
-
-Pas d'authentification : n'importe qui peut déposer ou traiter une demande, car le sujet
-ne le demande pas. Seul le statut courant est gardé, pas l'historique des changements.
