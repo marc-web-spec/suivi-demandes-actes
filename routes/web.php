@@ -2,6 +2,5 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Écran simple : liste des demandes d'un usager (consomme l'API).
+Route::view('/', 'demandes');
