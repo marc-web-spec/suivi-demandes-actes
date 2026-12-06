@@ -51,7 +51,7 @@ Si `artisan serve` ne démarre pas sous Windows, utilisez le serveur PHP directe
 php -S 127.0.0.1:8000 -t public public/index.php
 ```
 
-L'application est alors sur `http://127.0.0.1:8000` (écran de consultation) et l'API sur `http://127.0.0.1:8000/api`.
+L'application est alors sur `http://127.0.0.1:8000` (écran de dépôt, consultation et traitement) et l'API sur `http://127.0.0.1:8000/api`.
 
 ### Lancer les tests
 
@@ -150,12 +150,11 @@ curl "http://127.0.0.1:8000/api/usagers/1234567890/demandes?statut=en_cours" -H 
 | Bonus : pagination (20 par page) | Fait |
 | Bonus : nombre de demandes par statut | Fait |
 | Bonus : tests automatisés des règles de gestion | Fait (28 tests) |
-| Bonus : écran simple de consultation (`/`) | Fait |
+| Bonus : écran (`/`) pour déposer, consulter et traiter les demandes | Fait |
 
 ## Ce qui manque, et pourquoi
 
 - **Authentification et rôles** : n'importe qui peut déposer une demande, consulter celles d'un NPI ou changer un statut.
   En production, il faudrait protéger les routes (Sanctum est installé) et réserver `PATCH .../statut` aux agents.
   Non fait car hors du périmètre du sujet.
-- **Écran de traitement pour l'agent** : l'écran fourni sert uniquement à consulter. Le traitement se fait par l'API.
 - **Historique des changements de statut** : seul le statut courant est conservé.
